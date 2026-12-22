@@ -1,0 +1,16 @@
+<%- include('partials/top') %>
+<div class="narrow">
+  <h1>Create an account</h1>
+  <p class="lead">An account keeps your scores and puts you on the leaderboard.</p>
+  <%- include('partials/errors') %>
+  <form method="post" action="/register" class="stack">
+    <%- include('partials/csrf') %>
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Name <input name="name" value="<%= values.name || '' %>" maxlength="60" autocomplete="name" required></label>
+    <label>Email <input type="email" name="email" value="<%= values.email || '' %>" maxlength="120" autocomplete="email" required></label>
+    <label>Password <input type="password" name="password" minlength="8" maxlength="200" autocomplete="new-password" required></label>
+    <button>Create account</button>
+  </form>
+  <p>Already have an account? <a href="/login?next=<%= encodeURIComponent(next) %>">Log in</a></p>
+</div>
+<%- include('partials/bottom') %>

@@ -22,6 +22,24 @@ const schema = `
     archived INTEGER NOT NULL DEFAULT 0
   );
   CREATE INDEX IF NOT EXISTS questions_category ON questions (category_id, archived);
+
+  CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    is_admin INTEGER NOT NULL DEFAULT 0
+  );
+
+  -- token_hash is a SHA-256 of the cookie value, never the cookie itself.
+  CREATE TABLE IF NOT EXISTS sessions (
+    id INTEGER PRIMARY KEY,
+    token_hash TEXT NOT NULL UNIQUE,
+    csrf TEXT NOT NULL,
+    flash TEXT,
+    user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+    expires_at INTEGER NOT NULL
+  );
 `;
 
 export function openDb(file = process.env.DB_FILE || 'data/quiz.db') {

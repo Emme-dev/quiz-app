@@ -27,4 +27,15 @@ class Visitor {
     return { status: res.status, location: res.headers.get('location'), body: await res.text() };
   }
   get(path) { return this.request(path); }
+
+  // Reads the form token from a page first, the way a real form would include it.
+  async post(path, data = {}) {
+    const page = await this.get('/login').then((r) => (r.status === 200 ? r : this.get('/')));
+    const csrf = page.body.match(/name="csrf" value="(\w+)"/)[1];
+    return this.request(path, { method: 'POST', body: new URLSearchParams({ csrf, ...data }) });
+  }
+
+  register(email = 'ada@example.com', name = 'Ada') {
+    return this.post('/register', { name, email, password: 'correct horse' });
+  }
 }
