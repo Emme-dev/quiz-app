@@ -1,0 +1,18 @@
+<%- include('partials/top') %>
+<h1>Pick a quiz</h1>
+<p class="lead">Each quiz asks up to <%= quizLength %> questions. Answer each one before its timer runs out.</p>
+
+<ul class="cards">
+  <% for (const c of categories) { %>
+  <li class="card">
+    <h2><%= c.name %></h2>
+    <p><%= c.description %></p>
+    <% if (c.questions) { %>
+    <p class="meta"><%= Math.min(c.questions, quizLength) %> questions · <%= c.seconds %> seconds each</p>
+    <% } else { %>
+    <p class="meta">No questions yet</p>
+    <% } %>
+  </li>
+  <% } %>
+</ul>
+<%- include('partials/bottom') %>
