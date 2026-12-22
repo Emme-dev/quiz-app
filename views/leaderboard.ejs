@@ -1,0 +1,30 @@
+<%- include('partials/top') %>
+<h1>Leaderboard</h1>
+<p class="lead">Each player's best score. When scores are equal, the faster time wins.</p>
+
+<nav class="tabs" aria-label="Categories">
+  <% for (const c of categories) { %>
+  <a href="/leaderboard?category=<%= c.slug %>"<% if (current && c.id === current.id) { %> aria-current="page"<% } %>><%= c.name %></a>
+  <% } %>
+</nav>
+
+<% if (!rows.length) { %>
+<p>Nobody has finished this quiz yet. Be the first!</p>
+<% } else { %>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>Player</th><th>Score</th><th>Time</th></tr></thead>
+    <tbody>
+      <% rows.forEach((r, i) => { const me = locals.user && r.user_id === user.id; %>
+      <tr<% if (me) { %> class="me"<% } %>>
+        <td><%= i + 1 %></td>
+        <td><%= r.name %><% if (me) { %> (you)<% } %></td>
+        <td><%= r.score %>/<%= r.total %></td>
+        <td><%= showTime(r.time_ms) %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('partials/bottom') %>

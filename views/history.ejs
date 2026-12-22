@@ -1,0 +1,35 @@
+<%- include('partials/top') %>
+<h1>My scores</h1>
+
+<% if (!attempts.length) { %>
+<p class="lead">You have not finished a quiz yet. <a href="/">Pick one to start.</a></p>
+<% } else { %>
+<ul class="cards stats">
+  <% for (const s of summary) { %>
+  <li class="card">
+    <h2><%= s.category %></h2>
+    <p class="big"><%= s.best %>%</p>
+    <p class="meta">Best score · average <%= s.average %>% · played <%= s.played %> <%= s.played === 1 ? 'time' : 'times' %></p>
+  </li>
+  <% } %>
+</ul>
+
+<h2>Recent quizzes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Quiz</th><th>Score</th><th>Time</th><th><span class="hidden">Review</span></th></tr></thead>
+    <tbody>
+      <% for (const a of attempts) { %>
+      <tr>
+        <td><%= showDate(a.finished_at) %></td>
+        <td><%= a.category %></td>
+        <td><%= a.score %>/<%= a.total %></td>
+        <td><%= showTime(a.time_ms) %></td>
+        <td><a href="/attempts/<%= a.id %>/result">Review</a></td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('partials/bottom') %>

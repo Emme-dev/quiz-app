@@ -5,6 +5,7 @@
 
 <div class="actions">
   <form method="post" action="/quiz/<%= attempt.slug %>"><%- include('partials/csrf') %><button>Play again</button></form>
+  <a class="button secondary" href="/leaderboard?category=<%= attempt.slug %>">See the leaderboard</a>
   <a class="button secondary" href="/">Pick another quiz</a>
 </div>
 

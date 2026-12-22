@@ -11,7 +11,9 @@
 <header class="bar">
   <a class="logo" href="/">Quiz Time</a>
   <nav class="links" aria-label="Main">
+    <a href="/leaderboard">Leaderboard</a>
     <% if (locals.user) { %>
+    <a href="/history">My scores</a>
     <span class="hello">Hi, <%= user.name %></span>
     <form method="post" action="/logout"><%- include('csrf') %><button class="plain">Log out</button></form>
     <% } else { %>
