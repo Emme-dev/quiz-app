@@ -1,0 +1,25 @@
+<%- include('partials/top') %>
+<p class="meta"><%= attempt.category %> · <%= showDate(attempt.finished_at) %></p>
+<h1>You scored <%= attempt.score %> out of <%= attempt.total %></h1>
+<p class="lead"><%= Math.round((attempt.score / attempt.total) * 100) %>% in <%= showTime(attempt.time_ms) %></p>
+
+<div class="actions">
+  <form method="post" action="/quiz/<%= attempt.slug %>"><%- include('partials/csrf') %><button>Play again</button></form>
+  <a class="button secondary" href="/">Pick another quiz</a>
+</div>
+
+<h2>Your answers</h2>
+<ol class="review">
+  <% for (const q of questions) { const right = q.chosen === q.answer; %>
+  <li class="review-item <%= right ? 'right' : 'wrong' %>">
+    <p class="question"><%= q.text %></p>
+    <p>
+      <span class="tag"><%= right ? 'Right' : 'Wrong' %></span>
+      Your answer: <strong><%= q.chosen === null ? 'No answer' : q.choices[q.chosen] %></strong>
+    </p>
+    <% if (!right) { %><p>Right answer: <strong><%= q.choices[q.answer] %></strong></p><% } %>
+    <% if (q.explanation) { %><p class="meta"><%= q.explanation %></p><% } %>
+  </li>
+  <% } %>
+</ol>
+<%- include('partials/bottom') %>

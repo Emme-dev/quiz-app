@@ -40,6 +40,37 @@ const schema = `
     user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
     expires_at INTEGER NOT NULL
   );
+
+  -- Times are milliseconds since 1970, the same as Date.now().
+  CREATE TABLE IF NOT EXISTS attempts (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    category_id INTEGER NOT NULL REFERENCES categories (id),
+    seconds INTEGER NOT NULL,
+    total INTEGER NOT NULL,
+    score INTEGER,
+    time_ms INTEGER,
+    started_at INTEGER NOT NULL,
+    finished_at INTEGER
+  );
+  CREATE INDEX IF NOT EXISTS attempts_user ON attempts (user_id, finished_at);
+  CREATE INDEX IF NOT EXISTS attempts_category ON attempts (category_id, finished_at);
+
+  -- Each question is copied into the attempt with its choices already shuffled,
+  -- so the review stays correct even if the question is edited later.
+  CREATE TABLE IF NOT EXISTS attempt_questions (
+    attempt_id INTEGER NOT NULL REFERENCES attempts (id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    question_id INTEGER NOT NULL REFERENCES questions (id),
+    text TEXT NOT NULL,
+    choices TEXT NOT NULL,
+    answer INTEGER NOT NULL,
+    explanation TEXT NOT NULL,
+    shown_at INTEGER,
+    answered_at INTEGER,
+    chosen INTEGER,
+    PRIMARY KEY (attempt_id, position)
+  );
 `;
 
 export function openDb(file = process.env.DB_FILE || 'data/quiz.db') {

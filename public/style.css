@@ -166,3 +166,66 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   border-radius: var(--radius);
   padding: 10px 14px 10px 32px;
 }
+
+.card .start { margin-top: auto; padding-top: 10px; align-self: flex-start; }
+.card form.start { margin-bottom: 0; }
+
+.timer { margin: 8px 0 20px; }
+.timer p { margin: 6px 0 0; color: var(--muted); }
+.timer-left { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.timer-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.timer-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+.timer.low .timer-bar span { background: var(--bad); }
+.timer.low .timer-left { color: var(--bad); }
+
+fieldset { border: 0; padding: 0; margin: 0 0 20px; display: flex; flex-direction: column; gap: 10px; }
+.question { font-size: 1.35rem; font-weight: 700; line-height: 1.3; padding: 0; margin-bottom: 8px; }
+.choice {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  font-weight: 400;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.choice input { width: auto; margin: 0; accent-color: var(--accent); }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 32px; }
+.actions form { margin: 0; }
+
+.review { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.review-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--good);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.review-item.wrong { border-left-color: var(--bad); }
+.review-item p { margin: 4px 0; }
+.review-item .question { font-size: 1.05rem; margin-bottom: 6px; }
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 1px 9px;
+  margin-right: 6px;
+  background: var(--soft-good);
+  color: var(--good);
+}
+.wrong .tag { background: var(--soft-bad); color: var(--bad); }

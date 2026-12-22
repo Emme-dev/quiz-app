@@ -1,0 +1,21 @@
+<%- include('partials/top') %>
+<p class="meta"><%= attempt.category %> · Question <%= q.position %> of <%= attempt.total %></p>
+
+<div class="timer" data-remaining="<%= q.remainingMs %>" data-seconds="<%= attempt.seconds %>">
+  <div class="timer-bar"><span style="width: <%= Math.round(q.remainingMs / (attempt.seconds * 10)) %>%"></span></div>
+  <p><span class="timer-left"><%= Math.ceil(q.remainingMs / 1000) %></span> seconds left</p>
+</div>
+
+<form method="post" action="/attempts/<%= attempt.id %>/answer" class="answer-form">
+  <%- include('partials/csrf') %>
+  <input type="hidden" name="position" value="<%= q.position %>">
+  <fieldset>
+    <legend class="question"><%= q.text %></legend>
+    <% q.choices.forEach((choice, i) => { %>
+    <label class="choice"><input type="radio" name="choice" value="<%= i %>" required> <span><%= choice %></span></label>
+    <% }) %>
+  </fieldset>
+  <button><%= q.position === attempt.total ? 'Finish' : 'Next question' %></button>
+</form>
+<script src="/timer.js" defer></script>
+<%- include('partials/bottom') %>

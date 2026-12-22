@@ -4,6 +4,7 @@ import { checkCsrf, sessions } from './auth.js';
 import { showDate, showTime } from './helpers.js';
 import { accountRoutes } from './routes/accounts.js';
 import { homeRoutes } from './routes/home.js';
+import { quizRoutes } from './routes/quiz.js';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -20,6 +21,7 @@ export function createApp(db) {
 
   app.use(homeRoutes(db));
   app.use(accountRoutes(db));
+  app.use(quizRoutes(db));
 
   app.use((req, res) => {
     res.status(404).render('error', { title: 'Not found', message: 'We could not find that page.' });

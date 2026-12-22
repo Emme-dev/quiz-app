@@ -9,6 +9,11 @@
     <p><%= c.description %></p>
     <% if (c.questions) { %>
     <p class="meta"><%= Math.min(c.questions, quizLength) %> questions · <%= c.seconds %> seconds each</p>
+    <% if (locals.user) { %>
+    <form method="post" action="/quiz/<%= c.slug %>" class="start"><%- include('partials/csrf') %><button>Start</button></form>
+    <% } else { %>
+    <a class="button start" href="/login">Log in to play</a>
+    <% } %>
     <% } else { %>
     <p class="meta">No questions yet</p>
     <% } %>
