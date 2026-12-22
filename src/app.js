@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { checkCsrf, sessions } from './auth.js';
 import { showDate, showTime } from './helpers.js';
 import { accountRoutes } from './routes/accounts.js';
+import { adminRoutes } from './routes/admin.js';
 import { homeRoutes } from './routes/home.js';
 import { quizRoutes } from './routes/quiz.js';
 import { scoreRoutes } from './routes/scores.js';
@@ -24,6 +25,7 @@ export function createApp(db) {
   app.use(accountRoutes(db));
   app.use(quizRoutes(db));
   app.use(scoreRoutes(db));
+  app.use('/admin', adminRoutes(db));
 
   app.use((req, res) => {
     res.status(404).render('error', { title: 'Not found', message: 'We could not find that page.' });

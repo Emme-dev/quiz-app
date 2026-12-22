@@ -99,6 +99,13 @@ export function requireLogin(req, res, next) {
   res.redirect('/login?next=' + encodeURIComponent(req.method === 'GET' ? req.originalUrl : '/'));
 }
 
+// Players get "not found" rather than "forbidden", so the admin pages stay hidden.
+export function requireAdmin(req, res, next) {
+  if (!req.user) return requireLogin(req, res, next);
+  if (!req.user.isAdmin) throw httpError(404, 'We could not find that page.');
+  next();
+}
+
 // Slows down password guessing: a few wrong tries per address and email, then a wait.
 export function loginLimiter(limit = 8, windowMs = 15 * 60 * 1000) {
   const tries = new Map();

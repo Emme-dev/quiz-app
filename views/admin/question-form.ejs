@@ -1,0 +1,36 @@
+<%- include('../partials/top') %>
+<p><a href="/admin/questions">← All questions</a></p>
+<h1><%= title %></h1>
+<%- include('../partials/errors') %>
+
+<form method="post" action="<%= question ? `/admin/questions/${question.id}` : '/admin/questions' %>" class="stack">
+  <%- include('../partials/csrf') %>
+  <label>Category
+    <select name="category_id" required>
+      <option value="">Choose…</option>
+      <% for (const c of categories) { %>
+      <option value="<%= c.id %>"<% if (c.id === values.category_id) { %> selected<% } %>><%= c.name %></option>
+      <% } %>
+    </select>
+  </label>
+  <label>Question <textarea name="text" rows="3" maxlength="300" required><%= values.text %></textarea></label>
+
+  <fieldset class="choices-edit">
+    <legend>Choices <span class="meta">(mark the right one)</span></legend>
+    <% for (let i = 0; i < 4; i++) { %>
+    <div class="choice-row">
+      <input type="radio" name="answer" value="<%= i %>" aria-label="Choice <%= i + 1 %> is right"<% if (values.answer === i) { %> checked<% } %> required>
+      <input name="choice<%= i %>" value="<%= values.choices[i] %>" maxlength="120" aria-label="Choice <%= i + 1 %>" required>
+    </div>
+    <% } %>
+  </fieldset>
+
+  <label>Explanation <span class="meta">(shown after the quiz, optional)</span>
+    <textarea name="explanation" rows="2" maxlength="300"><%= values.explanation %></textarea>
+  </label>
+  <div class="actions">
+    <button><%= question ? 'Save changes' : 'Add question' %></button>
+    <a class="button secondary" href="/admin/questions">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/bottom') %>

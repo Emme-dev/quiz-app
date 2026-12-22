@@ -261,3 +261,22 @@ tr.me td { background: var(--soft-good); font-weight: 600; }
 @media (max-width: 520px) {
   th, td { padding: 8px; font-size: 0.9rem; }
 }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.inline { display: flex; align-items: flex-end; gap: 8px; }
+.row-actions { white-space: nowrap; }
+.row-actions form { display: inline; margin-left: 10px; }
+tr.archived td { color: var(--muted); }
+.tag.muted { background: var(--line); color: var(--muted); }
+.spaced { margin-top: 32px; }
+
+.choices-edit legend { font-weight: 600; margin-bottom: 6px; }
+.choice-row { display: flex; align-items: center; gap: 10px; }
+.choice-row input[type="radio"] { width: auto; accent-color: var(--accent); }

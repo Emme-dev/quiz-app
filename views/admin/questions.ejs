@@ -1,0 +1,45 @@
+<%- include('../partials/top') %>
+<h1>Admin</h1>
+<%- include('../partials/admin-tabs', { active: 'questions' }) %>
+
+<div class="toolbar">
+  <form method="get" action="/admin/questions" class="inline">
+    <label>Category
+      <select name="category" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        <% for (const c of categories) { %>
+        <option value="<%= c.slug %>"<% if (c.slug === filter) { %> selected<% } %>><%= c.name %></option>
+        <% } %>
+      </select>
+    </label>
+    <noscript><button class="secondary">Show</button></noscript>
+  </form>
+  <a class="button" href="/admin/questions/new">New question</a>
+</div>
+
+<% if (!questions.length) { %>
+<p>No questions here yet.</p>
+<% } else { %>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Question</th><th>Category</th><th><span class="hidden">Actions</span></th></tr></thead>
+    <tbody>
+      <% for (const q of questions) { %>
+      <tr<% if (q.archived) { %> class="archived"<% } %>>
+        <td><%= q.text %><% if (q.archived) { %> <span class="tag muted">Hidden</span><% } %></td>
+        <td><%= q.category %></td>
+        <td class="row-actions">
+          <a href="/admin/questions/<%= q.id %>/edit">Edit</a>
+          <form method="post" action="/admin/questions/<%= q.id %>/archive">
+            <%- include('../partials/csrf') %>
+            <input type="hidden" name="category" value="<%= filter || '' %>">
+            <button class="plain"><%= q.archived ? 'Show' : 'Hide' %></button>
+          </form>
+        </td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('../partials/bottom') %>
